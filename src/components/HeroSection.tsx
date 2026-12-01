@@ -13,7 +13,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center pt-24 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-500/15 via-indigo-600/10 to-purple-600/15 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/3 left-10 w-[300px] h-[300px] bg-sky-500/10 rounded-full blur-[100px] pointer-events-none" />
@@ -24,7 +24,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl mb-6 shadow-inner shadow-white/5"
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-xl mb-5 shadow-inner shadow-white/5"
         >
           <span className="flex h-2.5 w-2.5 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -43,7 +43,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.12]"
+          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5 leading-[1.1]"
         >
           Building High-Impact <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">
@@ -56,7 +56,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-3xl mx-auto text-base sm:text-lg text-gray-400 leading-relaxed mb-10"
+          className="max-w-3xl mx-auto text-sm sm:text-base lg:text-lg text-gray-400 leading-relaxed mb-7"
         >
           Hi, I&apos;m <span className="text-white font-semibold">Akshat Bisht</span>. I engineer production-grade 
           systems on the <span className="text-cyan-300 font-medium">MERN Stack</span>, craft bespoke 
@@ -70,11 +70,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-12"
+          className="flex flex-wrap items-center justify-center gap-3 mb-8"
         >
           <a
             href="#projects"
-            className="group px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.03] active:scale-95 transition-all flex items-center gap-2"
+            className="group px-6 py-3 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.03] active:scale-95 transition-all flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-cyan-200" />
             <span>Explore Live Projects</span>
@@ -83,7 +83,7 @@ export default function HeroSection() {
 
           <a
             href="#contact"
-            className="px-7 py-3.5 rounded-full text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 hover:border-white/20 backdrop-blur-xl transition-all hover:scale-[1.03] active:scale-95 flex items-center gap-2"
+            className="px-6 py-3 rounded-full text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 hover:border-white/20 backdrop-blur-xl transition-all hover:scale-[1.03] active:scale-95 flex items-center gap-2"
           >
             <Mail className="w-4 h-4 text-cyan-400" />
             <span>Get in Touch</span>
@@ -91,7 +91,7 @@ export default function HeroSection() {
 
           <a
             href="tel:+917055863833"
-            className="px-5 py-3.5 rounded-full text-sm font-semibold bg-white/[0.03] hover:bg-white/[0.08] text-gray-300 hover:text-white border border-white/10 transition-all flex items-center gap-2"
+            className="px-5 py-3 rounded-full text-sm font-semibold bg-white/[0.03] hover:bg-white/[0.08] text-gray-300 hover:text-white border border-white/10 transition-all flex items-center gap-2"
             title="+91 7055863833"
           >
             <Phone className="w-4 h-4 text-emerald-400" />
@@ -110,9 +110,9 @@ export default function HeroSection() {
           {stats.map((stat, idx) => (
             <div
               key={idx}
-              className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.07] backdrop-blur-md hover:border-cyan-500/30 transition-all hover:-translate-y-1 group"
+              className="p-4 rounded-2xl bg-white/[0.02] border border-white/[0.07] backdrop-blur-md hover:border-cyan-500/30 transition-all hover:-translate-y-1 group"
             >
-              <div className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300 mb-1 group-hover:scale-105 transition-transform origin-left">
+              <div className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300 mb-1 group-hover:scale-105 transition-transform origin-left">
                 {stat.value}
               </div>
               <div className="text-xs sm:text-sm font-semibold text-gray-200">
@@ -130,7 +130,7 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-2.5 mt-10 text-xs text-gray-400"
+          className="flex flex-wrap items-center justify-center gap-2 mt-6 text-xs text-gray-400"
         >
           <span className="text-gray-400 font-mono text-[11px] mr-1 flex items-center gap-1">
             <Code2 className="w-3.5 h-3.5 text-cyan-400" /> Core Pillars:
