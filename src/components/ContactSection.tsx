@@ -46,7 +46,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="pt-14 sm:pt-16 pb-10 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="contact" className="pt-8 sm:pt-10 pb-8 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
           {/* Left Column: Direct Info & Value Prop */}
@@ -236,7 +236,7 @@ export default function ContactSection() {
         </div>
 
         {/* Footer */}
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
             &copy; 2026 <span className="text-white font-medium">Akshat Bisht</span>. All rights reserved.
           </div>

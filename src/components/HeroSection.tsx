@@ -13,7 +13,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-500/15 via-indigo-600/10 to-purple-600/15 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/3 left-10 w-[300px] h-[300px] bg-sky-500/10 rounded-full blur-[100px] pointer-events-none" />

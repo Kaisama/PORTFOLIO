@@ -42,7 +42,7 @@ export default function ProjectsSection({ preview = false }: ProjectsSectionProp
   return (
     <section
       id="projects"
-      className={`px-4 sm:px-6 lg:px-8 relative z-10 ${preview ? "py-14 sm:py-16 border-t border-white/5" : "pt-28 pb-16"}`}
+      className={`px-4 sm:px-6 lg:px-8 relative z-10 ${preview ? "py-8 sm:py-10 border-t border-white/5" : "pt-28 pb-16"}`}
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
@@ -201,7 +201,7 @@ export default function ProjectsSection({ preview = false }: ProjectsSectionProp
 
         {/* Explore All Projects CTA (home page preview only) */}
         {preview && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <Link
               href="/projects"
               className="group px-7 py-3.5 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.03] active:scale-95 transition-all flex items-center gap-2"

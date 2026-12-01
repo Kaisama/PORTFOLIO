@@ -14,9 +14,9 @@ export default function SkillsSection() {
   ];
 
   return (
-    <section id="skills" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="skills" className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-medium mb-3">
             <Terminal className="w-3.5 h-3.5" />
             <span>Technical Capabilities & Mastery</span>

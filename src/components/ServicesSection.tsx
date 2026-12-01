@@ -26,9 +26,9 @@ const iconMap: Record<string, LucideIcon> = {
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="services" className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono font-medium mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Services & Expertise</span>
