@@ -6,15 +6,8 @@ import {
   User,
   Sparkles,
   MapPin,
-  Calendar,
   Briefcase,
   GraduationCap,
-  Award,
-  ExternalLink,
-  Code2,
-  Cpu,
-  Flame,
-  CheckCircle2,
   ArrowUpRight
 } from "lucide-react";
 
@@ -42,10 +35,10 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="about" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-medium mb-3">
             <User className="w-3.5 h-3.5" />
             <span>Engineer Bio & Background</span>
@@ -62,15 +55,16 @@ export default function AboutSection() {
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-          {/* Left Column: Interactive Avatar & Quick Identity Card */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Column: Identity Card + Quick Highlights (fills the column on desktop) */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-5 p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-xl relative overflow-hidden group"
+            className="lg:col-span-5 space-y-6"
           >
+          <div className="p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-xl relative overflow-hidden group">
             {/* Ambient Background Gradient */}
             <div className="absolute -right-20 -top-20 w-52 h-52 bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-transparent rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform" />
 
@@ -117,6 +111,27 @@ export default function AboutSection() {
               <span>Connect on LinkedIn</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
             </a>
+          </div>
+
+            {/* Quick Highlights Grid */}
+            <div className="grid grid-cols-2 gap-4">
+              {highlights.map((h, i) => (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] backdrop-blur-md hover:border-cyan-500/30 transition-colors flex flex-col justify-between"
+                >
+                  <div className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider mb-2">
+                    {h.label}
+                  </div>
+                  <div>
+                    <div className="text-lg sm:text-xl font-extrabold text-white mb-0.5">
+                      {h.value}
+                    </div>
+                    <div className="text-[11px] text-gray-400">{h.sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
           {/* Right Column: Bio Narrative & Engineering Values */}
@@ -171,26 +186,6 @@ export default function AboutSection() {
               ))}
             </div>
           </motion.div>
-        </div>
-
-        {/* Quick Highlights Counter Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {highlights.map((h, i) => (
-            <div
-              key={i}
-              className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] backdrop-blur-md flex flex-col justify-between"
-            >
-              <div className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-2">
-                {h.label}
-              </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-white mb-0.5">
-                  {h.value}
-                </div>
-                <div className="text-[11px] text-gray-400">{h.sub}</div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

@@ -442,46 +442,46 @@ export const TESTIMONIALS = [
   }
 ];
 
-export const FREELANCE_SERVICES = [
+export const SERVICES = [
   {
-    title: "Custom SaaS & Web App Development",
-    tagline: "From Idea to Production MERN Architecture",
-    description: "End-to-end full stack development using Next.js, Node.js, and MongoDB. Includes robust authentication, role-based access, high-speed APIs, and high-conversion UX.",
+    title: "Full-Stack Web Applications",
+    description: "End-to-end product engineering on Next.js, Node.js and MongoDB — from data modelling and secure APIs to polished, responsive interfaces.",
+    capabilities: ["Next.js & React frontends", "REST APIs with Node & Express", "JWT auth & role-based access"],
     icon: "Rocket",
     gradient: "from-cyan-500 to-blue-600"
   },
   {
-    title: "Canvas & Interactive Web Tools",
-    tagline: "Fabric.js, Configurator & In-Browser Designers",
-    description: "Custom in-browser interactive configurators, gang-sheet print builders, diagramming tools, and canvas applications that eliminate manual design bottlenecks.",
+    title: "Interactive Canvas Tools",
+    description: "In-browser configurators and design tools built with Fabric.js that replace manual, back-and-forth design workflows.",
+    capabilities: ["Gang-sheet & print builders", "Product configurators", "Export-ready, print-accurate output"],
     icon: "Palette",
     gradient: "from-amber-500 to-orange-600"
   },
   {
-    title: "High-Converting Shopify & E-Commerce",
-    tagline: "Custom Themes, Storefront API & Bespoke Apps",
-    description: "Bespoke Shopify storefronts crafted for blazing speed, zero app bloat, custom cart drawers, bundle builders, and tailored checkout workflows that boost sales.",
+    title: "E-Commerce Platforms",
+    description: "Fast, maintainable Shopify storefronts and custom commerce features tailored to the business, without app bloat.",
+    capabilities: ["Custom Shopify themes & Liquid", "Storefront API integrations", "Cart, bundle & checkout flows"],
     icon: "ShoppingBag",
     gradient: "from-emerald-500 to-teal-600"
   },
   {
-    title: "Custom WordPress Plugins & Themes",
-    tagline: "Bespoke PHP/React Architecture for 60M+ Sites",
-    description: "Custom WordPress plugin and theme engineering that extends core functionality beyond off-the-shelf plugins, including porting React/AI apps into native WP plugins.",
+    title: "WordPress Plugins & Themes",
+    description: "Custom plugin and theme engineering that extends WordPress beyond off-the-shelf options, including React and AI features packaged as native plugins.",
+    capabilities: ["Custom PHP & React plugins", "Bespoke themes & WooCommerce", "Performance & security hardening"],
     icon: "Layers",
     gradient: "from-purple-500 to-indigo-600"
   },
   {
-    title: "AI Integration & Conversational Bots",
-    tagline: "OpenAI, LLM Prompts & Real-time Assistants",
-    description: "Integrating intelligent LLM agents into your existing products: custom trained assistants, document query engines, auto-inquiry response bots, and smart workflows.",
+    title: "AI & LLM Integration",
+    description: "Practical AI features inside existing products — assistants, document Q&A and automated responses built on OpenAI APIs.",
+    capabilities: ["OpenAI API integration", "Context-aware prompt design", "Chat assistants & automation"],
     icon: "Cpu",
     gradient: "from-rose-500 to-pink-600"
   },
   {
-    title: "Geospatial & Analytics Dashboards",
-    tagline: "Interactive Maps, Big Data Aggregation & Charting",
-    description: "Data visualization suites with MapLibre GL, Chart.js, real-time geographic scoring engines, and interactive filtering for complex analytical datasets.",
+    title: "Data & Geospatial Dashboards",
+    description: "Analytics dashboards and interactive maps that turn complex datasets into clear, filterable insights.",
+    capabilities: ["MapLibre GL mapping", "Chart.js data visualisation", "Real-time filtering & scoring"],
     icon: "Activity",
     gradient: "from-sky-500 to-cyan-600"
   }

@@ -7,10 +7,10 @@ import { Star, Quote, Sparkles, CheckCircle2, Building2 } from "lucide-react";
 
 export default function TestimonialsSection() {
   return (
-    <section id="testimonials" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="testimonials" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-medium mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Client Trust & Industry Endorsements</span>

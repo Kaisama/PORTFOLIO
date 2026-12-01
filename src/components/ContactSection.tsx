@@ -1,15 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import {
   Mail,
   Phone,
   Send,
-  Sparkles,
   MapPin,
   CheckCircle2,
-  MessageSquare,
   ArrowUpRight,
   Copy,
   Check
@@ -22,8 +19,8 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    projectType: "Full SaaS / MERN App",
-    budget: "$1k - $3k",
+    company: "",
+    reason: "Full-Time Opportunity",
     message: ""
   });
 
@@ -42,14 +39,14 @@ export default function ContactSection() {
     });
     setFormSubmitted(true);
     // Construct mailto link fallback
-    const mailtoLink = `mailto:bishtakshat64@gmail.com?subject=Portfolio Inquiry: ${encodeURIComponent(formData.projectType)} from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nBudget: ${formData.budget}\n\nMessage:\n${formData.message}`
+    const mailtoLink = `mailto:bishtakshat64@gmail.com?subject=${encodeURIComponent(`Portfolio: ${formData.reason} — ${formData.name}`)}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company || "-"}\nReason: ${formData.reason}\n\nMessage:\n${formData.message}`
     )}`;
     window.location.href = mailtoLink;
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="contact" className="pt-14 sm:pt-16 pb-10 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
           {/* Left Column: Direct Info & Value Prop */}
@@ -57,7 +54,7 @@ export default function ContactSection() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-medium mb-3">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Available for New Projects & Teams</span>
+                <span>Open to New Opportunities</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
                 Let&apos;s Build Something <br />
@@ -66,7 +63,7 @@ export default function ContactSection() {
                 </span>
               </h2>
               <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                Have an ambitious SaaS idea, need a custom Shopify storefront, or looking to hire an experienced full-stack engineer? I&apos;m ready to jump in.
+                Looking for a full-stack engineer for your team, or want to discuss a role or technical challenge? I&apos;d love to hear from you.
               </p>
             </div>
 
@@ -152,7 +149,7 @@ export default function ContactSection() {
           <div className="lg:col-span-3 p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-xl">
             <h3 className="text-xl font-bold text-white mb-2">Send a Direct Message</h3>
             <p className="text-xs sm:text-sm text-gray-400 mb-6">
-              Fill in your project brief or requirement below and I will respond within 12 hours.
+              Leave a short note below and I&apos;ll get back to you within 24 hours.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -183,42 +180,37 @@ export default function ContactSection() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono text-gray-300 mb-1.5">PROJECT TYPE</label>
-                  <select
-                    value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#0a0f1d] border border-white/10 focus:border-cyan-500 focus:outline-none text-white text-sm"
-                  >
-                    <option value="Full SaaS / MERN App">Full SaaS / MERN App</option>
-                    <option value="Canvas / Fabric.js Web Tool">Canvas / Fabric.js Web Tool</option>
-                    <option value="Custom Shopify Store / Theme">Custom Shopify Store / Theme</option>
-                    <option value="WordPress Plugin / Custom Theme">WordPress Plugin / Custom Theme</option>
-                    <option value="Full-Time / Contract Engineering Role">Full-Time / Contract Engineering Role</option>
-                    <option value="AI / OpenAI API Feature Integration">AI / OpenAI API Feature Integration</option>
-                  </select>
+                  <label className="block text-xs font-mono text-gray-300 mb-1.5">COMPANY (OPTIONAL)</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Acme Technologies"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 focus:border-cyan-500 focus:outline-none text-white text-sm"
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-gray-300 mb-1.5">ESTIMATED BUDGET / ENGAGEMENT</label>
+                  <label className="block text-xs font-mono text-gray-300 mb-1.5">REASON FOR REACHING OUT</label>
                   <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                    value={formData.reason}
+                    onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl bg-[#0a0f1d] border border-white/10 focus:border-cyan-500 focus:outline-none text-white text-sm"
                   >
-                    <option value="Full-Time Employment / Retainer">Full-Time Employment / Retainer</option>
-                    <option value="Under $1,500">Under $1,500</option>
-                    <option value="$1,500 - $3,500">$1,500 - $3,500</option>
-                    <option value="$3,500 - $8,000">$3,500 - $8,000</option>
-                    <option value="$8,000+">$8,000+</option>
+                    <option value="Full-Time Opportunity">Full-Time Opportunity</option>
+                    <option value="Interview / Hiring Process">Interview / Hiring Process</option>
+                    <option value="Project Collaboration">Project Collaboration</option>
+                    <option value="Technical Discussion">Technical Discussion</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-gray-300 mb-1.5">PROJECT DETAILS / ROLE OVERVIEW</label>
+                <label className="block text-xs font-mono text-gray-300 mb-1.5">MESSAGE</label>
                 <textarea
                   required
                   rows={4}
-                  placeholder="Describe your timeline, project goals, or specific tech requirements..."
+                  placeholder="Tell me about the role, team or what you'd like to discuss..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 focus:border-cyan-500 focus:outline-none text-white text-sm resize-none"
@@ -230,13 +222,13 @@ export default function ContactSection() {
                 className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white font-semibold text-sm shadow-xl shadow-cyan-500/25 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
-                <span>Send Project Inquiry</span>
+                <span>Send Message</span>
               </button>
 
               {formSubmitted && (
                 <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Inquiry prepared! Your default mail client has also been opened to confirm.</span>
+                  <span>Message prepared! Your default mail client has been opened to send it.</span>
                 </div>
               )}
             </form>
@@ -244,14 +236,11 @@ export default function ContactSection() {
         </div>
 
         {/* Footer */}
-        <div className="mt-20 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
             &copy; 2026 <span className="text-white font-medium">Akshat Bisht</span>. All rights reserved.
           </div>
-          <div className="flex items-center gap-4">
-            <span className="font-mono">Engineered with Next.js &bull; Tailwind &bull; Three.js</span>
-            <a href="#" className="hover:text-cyan-400 transition-colors">Back to Top ↑</a>
-          </div>
+          <a href="#" className="hover:text-cyan-400 transition-colors">Back to Top ↑</a>
         </div>
       </div>
     </section>

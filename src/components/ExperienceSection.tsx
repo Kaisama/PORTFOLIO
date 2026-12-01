@@ -3,13 +3,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { WORK_EXPERIENCE } from "@/data/portfolio-data";
-import { Briefcase, Calendar, MapPin, CheckCircle2, ChevronRight } from "lucide-react";
+import { Briefcase, MapPin, CheckCircle2 } from "lucide-react";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="experience" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-5xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-medium mb-3">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Career Milestones & Roles</span>
@@ -22,7 +22,7 @@ export default function ExperienceSection() {
           </p>
         </div>
 
-        <div className="relative border-l border-white/10 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+        <div className="relative border-l border-white/10 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
           {WORK_EXPERIENCE.map((exp, index) => (
             <motion.div
               key={index}
@@ -44,10 +44,6 @@ export default function ExperienceSection() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-gray-400">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                      {exp.period}
-                    </span>
                     <span className="flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-indigo-400" />
                       {exp.location}

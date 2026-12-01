@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { FREELANCE_SERVICES } from "@/data/portfolio-data";
+import { SERVICES } from "@/data/portfolio-data";
 import {
   Rocket,
   Palette,
@@ -10,79 +10,84 @@ import {
   Layers,
   Cpu,
   Activity,
-  ArrowRight,
   Sparkles,
-  CheckCircle2
+  CheckCircle2,
+  type LucideIcon
 } from "lucide-react";
 
-export default function ServicesSection() {
-  const iconMap: Record<string, any> = {
-    Rocket,
-    Palette,
-    ShoppingBag,
-    Layers,
-    Cpu,
-    Activity,
-  };
+const iconMap: Record<string, LucideIcon> = {
+  Rocket,
+  Palette,
+  ShoppingBag,
+  Layers,
+  Cpu,
+  Activity,
+};
 
+export default function ServicesSection() {
   return (
-    <section id="services" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="services" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono font-medium mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Freelance & Engineering Services</span>
+            <span>Services & Expertise</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            How I Can Help Your <br />
+            What I Bring to <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">
-              Product & Business Grow
+              Your Engineering Team
             </span>
           </h2>
           <p className="text-sm sm:text-base text-gray-400">
-            Whether you need a full SaaS application engineered from scratch, high-speed Shopify stores, or custom canvas configurators, I deliver production solutions that scale.
+            Core areas where I design, build and ship production software — from full-stack platforms to
+            specialised tooling.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FREELANCE_SERVICES.map((service, index) => {
+          {SERVICES.map((service, index) => {
             const Icon = iconMap[service.icon] || Rocket;
 
             return (
               <motion.div
-                key={index}
+                key={service.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-cyan-500/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-cyan-950/30 group flex flex-col justify-between"
+                className="relative p-7 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-cyan-500/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-950/30 group overflow-hidden flex flex-col"
               >
-                <div>
+                {/* Top accent line */}
+                <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${service.gradient} opacity-60`} />
+
+                <div className="flex items-start justify-between mb-5">
                   <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${service.gradient} flex items-center justify-center text-white mb-6 shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform`}
+                    className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${service.gradient} flex items-center justify-center text-white shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform`}
                   >
                     <Icon className="w-6 h-6" />
                   </div>
-
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                    {service.title}
-                  </h3>
-                  <div className="text-xs font-mono text-cyan-400/90 mb-4">
-                    {service.tagline}
-                  </div>
-
-                  <p className="text-sm text-gray-300 leading-relaxed mb-6">
-                    {service.description}
-                  </p>
+                  <span className="text-3xl font-extrabold font-mono text-white/[0.06] group-hover:text-white/[0.12] transition-colors select-none">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
 
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-400 group-hover:text-cyan-300 transition-colors pt-4 border-t border-white/5"
-                >
-                  <span>Request Quote / Consult</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </a>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                  {service.title}
+                </h3>
+
+                <p className="text-sm text-gray-400 leading-relaxed mb-5">
+                  {service.description}
+                </p>
+
+                <ul className="mt-auto space-y-2 pt-4 border-t border-white/5">
+                  {service.capabilities.map((cap) => (
+                    <li key={cap} className="flex items-center gap-2 text-xs sm:text-sm text-gray-300">
+                      <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                      <span>{cap}</span>
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             );
           })}

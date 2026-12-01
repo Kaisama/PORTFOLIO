@@ -27,13 +27,13 @@ export default function Home() {
       {/* About Me Section */}
       <AboutSection />
 
-      {/* Shipped Projects Showcase */}
-      <ProjectsSection />
+      {/* Shipped Projects Showcase (top 4 + link to /projects) */}
+      <ProjectsSection preview />
 
       {/* Client Testimonials & Endorsements */}
       <TestimonialsSection />
 
-      {/* Freelance & Engineering Services */}
+      {/* Engineering Services & Expertise */}
       <ServicesSection />
 
       {/* Career & Work Experience */}

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, Phone, Code2, Sparkles, Download, Layers, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, Code2, Sparkles } from "lucide-react";
 
 export default function HeroSection() {
   const stats = [
@@ -13,7 +13,7 @@ export default function HeroSection() {
   ];
 
   return (
-    <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="relative min-h-[92vh] flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-500/15 via-indigo-600/10 to-purple-600/15 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/3 left-10 w-[300px] h-[300px] bg-sky-500/10 rounded-full blur-[100px] pointer-events-none" />
@@ -34,7 +34,7 @@ export default function HeroSection() {
             Full-Stack Software Engineer &bull; MERN &bull; Shopify &bull; Custom CMS
           </span>
           <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-            Open for Hire & Freelance
+            Open to New Opportunities
           </span>
         </motion.div>
 
@@ -70,7 +70,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-14"
+          className="flex flex-wrap items-center justify-center gap-4 mb-12"
         >
           <a
             href="#projects"
@@ -86,7 +86,7 @@ export default function HeroSection() {
             className="px-7 py-3.5 rounded-full text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 hover:border-white/20 backdrop-blur-xl transition-all hover:scale-[1.03] active:scale-95 flex items-center gap-2"
           >
             <Mail className="w-4 h-4 text-cyan-400" />
-            <span>Hire Me / Work Together</span>
+            <span>Get in Touch</span>
           </a>
 
           <a

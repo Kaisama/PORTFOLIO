@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Terminal, Code, Briefcase, User, Sparkles, Send, Menu, X, ArrowUpRight } from "lucide-react";
 
@@ -17,12 +18,13 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about", icon: User },
-    { name: "Projects", href: "#projects", icon: Code },
-    { name: "Reviews", href: "#testimonials", icon: Sparkles },
-    { name: "Services", href: "#services", icon: Sparkles },
-    { name: "Experience", href: "#experience", icon: Briefcase },
-    { name: "Skills", href: "#skills", icon: Terminal },
+    // Absolute "/#…" links so the navbar also works from the /projects page.
+    { name: "About", href: "/#about", icon: User },
+    { name: "Projects", href: "/projects", icon: Code },
+    { name: "Reviews", href: "/#testimonials", icon: Sparkles },
+    { name: "Services", href: "/#services", icon: Sparkles },
+    { name: "Experience", href: "/#experience", icon: Briefcase },
+    { name: "Skills", href: "/#skills", icon: Terminal },
   ];
 
   return (
@@ -35,8 +37,8 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo */}
-        <a
-          href="#"
+        <Link
+          href="/"
           className="flex items-center gap-2.5 text-white font-bold text-lg tracking-tight group"
         >
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform duration-300">
@@ -45,19 +47,19 @@ export default function Navbar() {
           <span className="group-hover:text-cyan-400 transition-colors">
             Akshat Bisht <span className="text-cyan-400 font-mono text-xs font-normal">/dev</span>
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/10 px-4 py-1.5 rounded-full backdrop-blur-lg">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
               className="text-xs lg:text-sm font-medium text-gray-300 hover:text-white px-3.5 py-1.5 rounded-full hover:bg-white/[0.08] transition-all flex items-center gap-1.5"
             >
               <link.icon className="w-3.5 h-3.5 text-cyan-400/80" />
               {link.name}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -68,13 +70,13 @@ export default function Navbar() {
             <span>Open to Work</span>
           </div>
 
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white hover:brightness-110 shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-95"
           >
             <span>Let&apos;s Talk</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Menu Trigger */}
@@ -98,11 +100,11 @@ export default function Navbar() {
           >
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-medium w-fit mb-4">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
-              <span>Available for Freelance & Senior Roles</span>
+              <span>Open to New Opportunities</span>
             </div>
 
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
@@ -110,17 +112,17 @@ export default function Navbar() {
               >
                 <link.icon className="w-4 h-4 text-cyan-400" />
                 {link.name}
-              </a>
+              </Link>
             ))}
 
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25"
             >
               <Send className="w-4 h-4" />
               Get in Touch
-            </a>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

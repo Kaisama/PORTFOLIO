@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { SKILL_CATEGORIES } from "@/data/portfolio-data";
-import { Terminal, Award, BookOpen, Trophy } from "lucide-react";
+import { Terminal, BookOpen, Trophy } from "lucide-react";
 
 export default function SkillsSection() {
   const achievements = [
@@ -14,9 +14,9 @@ export default function SkillsSection() {
   ];
 
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
+    <section id="skills" className="py-14 sm:py-16 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-medium mb-3">
             <Terminal className="w-3.5 h-3.5" />
             <span>Technical Capabilities & Mastery</span>
@@ -30,7 +30,7 @@ export default function SkillsSection() {
         </div>
 
         {/* Skills Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           {SKILL_CATEGORIES.map((category, index) => (
             <motion.div
               key={index}
@@ -49,17 +49,11 @@ export default function SkillsSection() {
                 {category.skills.map((skill, sIdx) => (
                   <div
                     key={sIdx}
-                    className="p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 flex items-center justify-between group transition-colors"
+                    className="p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 flex items-center gap-2.5 group transition-colors"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-lg">{skill.icon}</span>
-                      <span className="text-xs sm:text-sm font-medium text-gray-200 group-hover:text-cyan-300 transition-colors">
-                        {skill.name}
-                      </span>
-                    </div>
-
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/50 text-cyan-400 border border-cyan-800/30">
-                      {skill.level}
+                    <span className="text-lg">{skill.icon}</span>
+                    <span className="text-xs sm:text-sm font-medium text-gray-200 group-hover:text-cyan-300 transition-colors">
+                      {skill.name}
                     </span>
                   </div>
                 ))}
