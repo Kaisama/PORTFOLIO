@@ -48,9 +48,9 @@ export default function ContactSection() {
   return (
     <section id="contact" className="pt-8 sm:pt-10 pb-8 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:items-stretch">
           {/* Left Column: Direct Info & Value Prop */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-medium mb-3">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -118,9 +118,9 @@ export default function ContactSection() {
             {/* Social / Work Links */}
             <div>
               <div className="text-xs font-mono text-gray-400 mb-3">CONNECT & REPOSITORIES</div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://github.com/bishtakshat64"
+                  href="https://github.com/kaisama"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 text-gray-300 hover:text-white text-xs font-medium flex items-center gap-2 transition-all"
@@ -141,18 +141,30 @@ export default function ContactSection() {
                   </svg>
                   <span>LinkedIn</span>
                 </a>
+                <a
+                  href="https://www.instagram.com/akshat_bisht_03/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-pink-500/40 text-gray-300 hover:text-white text-xs font-medium flex items-center gap-2 transition-all"
+                >
+                  <svg className="w-4 h-4 text-pink-400 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
               </div>
             </div>
           </div>
 
           {/* Right Column: Interactive Inquiry Form */}
-          <div className="lg:col-span-3 p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-xl">
-            <h3 className="text-xl font-bold text-white mb-2">Send a Direct Message</h3>
-            <p className="text-xs sm:text-sm text-gray-400 mb-6">
+          {/* Stretches to the left column's height; the message box absorbs the extra space. */}
+          <div className="lg:col-span-3 p-6 sm:p-8 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-xl flex flex-col">
+            <h3 className="text-xl font-bold text-white mb-1">Send a Direct Message</h3>
+            <p className="text-xs sm:text-sm text-gray-400 mb-5">
               Leave a short note below and I&apos;ll get back to you within 24 hours.
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="flex-1 flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-mono text-gray-300 mb-1.5">YOUR NAME</label>
@@ -205,7 +217,7 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div>
+              <div className="flex-1 flex flex-col">
                 <label className="block text-xs font-mono text-gray-300 mb-1.5">MESSAGE</label>
                 <textarea
                   required
@@ -213,7 +225,7 @@ export default function ContactSection() {
                   placeholder="Tell me about the role, team or what you'd like to discuss..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 focus:border-cyan-500 focus:outline-none text-white text-sm resize-none"
+                  className="w-full flex-1 min-h-[120px] px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 focus:border-cyan-500 focus:outline-none text-white text-sm resize-none"
                 />
               </div>
 

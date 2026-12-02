@@ -28,6 +28,7 @@ export default function ProjectsSection({ preview = false }: ProjectsSectionProp
   const categories = [
     { id: "all", label: `All Projects (${PROJECTS.length})` },
     { id: "saas-mern", label: "MERN & Full-Stack" },
+    { id: "wordpress-cms", label: "WordPress & CMS" },
     { id: "canvas-tools", label: "Canvas & Interactive Tools" },
     { id: "shopify-ecommerce", label: "Shopify & E-Commerce" },
     { id: "healthcare-analytics", label: "Healthcare & Analytics" }

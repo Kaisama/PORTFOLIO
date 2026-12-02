@@ -2,7 +2,7 @@ export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: "all" | "saas-mern" | "shopify-ecommerce" | "canvas-tools" | "healthcare-analytics";
+  category: "all" | "saas-mern" | "wordpress-cms" | "shopify-ecommerce" | "canvas-tools" | "healthcare-analytics";
   description: string;
   impact: string;
   tags: string[];
@@ -89,18 +89,18 @@ export const PROJECTS: Project[] = [
   {
     id: "blueletter-india",
     title: "Blueletter India Digital Ecosystem",
-    subtitle: "Modern Agency Platform, Custom MERN & CMS Engineering",
-    category: "saas-mern",
-    description: "Official technology and client development platform for Blueletter, delivering bespoke software systems, high-speed custom React front-ends, and robust backend microservices.",
-    impact: "Engineered scalable client infrastructure, reducing API latency and providing unified client dashboards.",
-    tags: ["React.js", "Next.js", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    subtitle: "Custom WordPress Company Website",
+    category: "wordpress-cms",
+    description: "Official company website for Blueletter India, engineered as a custom WordPress build — a bespoke theme and templates tailored to the brand, with content the team can manage directly from the CMS.",
+    impact: "Gave the company a fast, brand-consistent web presence that the internal team can update without developer involvement.",
+    tags: ["WordPress", "Custom Theme", "PHP", "JavaScript", "CSS3"],
     link: "https://blueletter.in",
     featured: true,
     role: "Software Engineer",
     highlights: [
-      "Engineered high-performance REST APIs and scalable database schemas",
-      "Modern animations and interactive micro-interactions for elevated brand presence",
-      "Unified client portal managing multi-tenant custom applications"
+      "Bespoke WordPress theme and page templates built around the brand",
+      "Modern animations and micro-interactions for an elevated brand presence",
+      "Responsive, performance-optimised layouts across all devices"
     ],
     gradient: "from-blue-600/20 via-sky-500/10 to-transparent"
   },
@@ -162,7 +162,7 @@ export const PROJECTS: Project[] = [
     id: "gmd-cura",
     title: "GMD Cura Healthcare",
     subtitle: "Medical Supply & Clinical Equipment Solutions",
-    category: "healthcare-analytics",
+    category: "wordpress-cms",
     description: "Corporate medical and clinical portal providing institutional healthcare equipment, hospital supplies, and institutional procurement workflows.",
     impact: "Digitized product inquiries and B2B quote requests, reducing order processing turnaround by 60%.",
     tags: ["WordPress", "Custom Plugin", "PHP", "JavaScript", "B2B Solutions"],
@@ -216,7 +216,7 @@ export const PROJECTS: Project[] = [
     id: "aura-web",
     title: "Aura Creative Studio",
     subtitle: "Interactive Brand & Digital Experience",
-    category: "canvas-tools",
+    category: "shopify-ecommerce",
     description: "High-fidelity brand presentation platform utilizing interactive UI patterns, smooth page transitions, and modern digital aesthetics.",
     impact: "Delivered a captivating interactive digital brand experience.",
     tags: ["React.js", "Netlify", "Framer Motion", "Tailwind CSS"],
