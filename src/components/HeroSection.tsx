@@ -6,10 +6,10 @@ import { ArrowUpRight, Mail, Phone, Code2, Sparkles } from "lucide-react";
 
 export default function HeroSection() {
   const stats = [
-    { value: "3+", label: "Years Experience", subtext: "Production Web Engineering" },
+    { value: "~3", label: "Years Experience", subtext: "Production Web Engineering" },
     { value: "14+", label: "Live Client Products", subtext: "SaaS, E-Commerce & Tools" },
-    { value: "60M+", label: "Ecosystem Reach", subtext: "WordPress & Shopify Deployments" },
-    { value: "100%", label: "Turnaround Boost", subtext: "Custom In-Browser Tooling" }
+    { value: "5", label: "Industries Served", subtext: "Commerce, Health, Climate, AI, Research" },
+    { value: "2", label: "AI Products Shipped", subtext: "OpenAI GPT-4 in Production" }
   ];
 
   return (

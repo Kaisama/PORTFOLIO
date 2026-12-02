@@ -22,7 +22,7 @@ export default function AboutSection() {
   const corePhilosophy = [
     {
       title: "Clean Architecture & Performance First",
-      desc: "Every component, API route, and database query is structured for high throughput, maintainability, and zero layout shifts."
+      desc: "Every component, API route, and database query is structured for high throughput, maintainability, and stable layouts."
     },
     {
       title: "Solving Real Business Bottlenecks",
@@ -30,7 +30,7 @@ export default function AboutSection() {
     },
     {
       title: "Continuous Innovation & Adaptability",
-      desc: "From porting MERN chat widgets into native WordPress plugins (reaching 60M+ sites) to integrating OpenAI LLM APIs and MapLibre geospatial engines."
+      desc: "From porting MERN chat widgets into native WordPress plugins (installable on any WordPress site) to integrating OpenAI LLM APIs and MapLibre geospatial engines."
     }
   ];
 
@@ -81,7 +81,7 @@ export default function AboutSection() {
 
             {/* Name & Headline */}
             <h3 className="text-2xl font-bold text-white mb-1">Akshat Bisht</h3>
-            <p className="text-sm font-mono text-cyan-400 mb-4">Software Engineer &bull; Full-Stack Architect</p>
+            <p className="text-sm font-mono text-cyan-400 mb-4">Software Engineer &bull; Full-Stack Developer</p>
 
             <div className="space-y-3 text-xs text-gray-300 mb-6 border-y border-white/5 py-4">
               <div className="flex items-center gap-2.5">
