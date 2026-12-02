@@ -7,22 +7,30 @@ import {
   Send,
   MapPin,
   CheckCircle2,
+  AlertCircle,
+  Loader2,
   ArrowUpRight,
   Copy,
   Check
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
+type FormStatus = "idle" | "sending" | "sent" | "error";
+
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  company: "",
+  reason: "Full-Time Opportunity",
+  message: "",
+  website: "" // honeypot – hidden from real users
+};
+
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    reason: "Full-Time Opportunity",
-    message: ""
-  });
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("bishtakshat64@gmail.com");
@@ -30,19 +38,31 @@ export default function ContactSection() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
-    setFormSubmitted(true);
-    // Construct mailto link fallback
-    const mailtoLink = `mailto:bishtakshat64@gmail.com?subject=${encodeURIComponent(`Portfolio: ${formData.reason} — ${formData.name}`)}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company || "-"}\nReason: ${formData.reason}\n\nMessage:\n${formData.message}`
-    )}`;
-    window.location.href = mailtoLink;
+    if (status === "sending") return;
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+      const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Something went wrong. Please try again.");
+      }
+
+      setStatus("sent");
+      setFormData(EMPTY_FORM);
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -165,6 +185,20 @@ export default function ContactSection() {
             </p>
 
             <form onSubmit={handleSubmit} className="flex-1 flex flex-col gap-4">
+              {/* Honeypot field: invisible to people, catches spam bots */}
+              <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  />
+                </label>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-mono text-gray-300 mb-1.5">YOUR NAME</label>
@@ -231,16 +265,33 @@ export default function ContactSection() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white font-semibold text-sm shadow-xl shadow-cyan-500/25 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                disabled={status === "sending"}
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white font-semibold text-sm shadow-xl shadow-cyan-500/25 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                <Send className="w-4 h-4" />
-                <span>Send Message</span>
+                {status === "sending" ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Sending…</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Send Message</span>
+                  </>
+                )}
               </button>
 
-              {formSubmitted && (
-                <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
+              {status === "sent" && (
+                <div role="status" className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Message prepared! Your default mail client has been opened to send it.</span>
+                  <span>Thanks! Your message has been sent — I&apos;ll get back to you soon.</span>
+                </div>
+              )}
+
+              {status === "error" && (
+                <div role="alert" className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMsg}</span>
                 </div>
               )}
             </form>
